@@ -1,0 +1,19 @@
+[project]
+name = "ovdr-workplace"
+version = "0.1.0"
+description = "OVERDARE 개발팀 AI 도구 워크스페이스 매니저"
+requires-python = ">=3.10"
+dependencies = [
+    "pyyaml>=6.0",
+    "click>=8.0",
+]
+
+[project.optional-dependencies]
+dashboard = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.34",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

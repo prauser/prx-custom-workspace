@@ -1,0 +1,114 @@
+# OVDR Workplace 설정
+# 복사하여 workspace.yaml로 사용: cp workspace.example.yaml workspace.yaml
+
+meta:
+  stage: wsl                    # windows | wsl | macos
+  created: 2026-04-08
+
+# ═══════════════════════════════════════
+# 도구 레지스트리
+# ═══════════════════════════════════════
+tools:
+  # --- core (필수) ---
+  jira-tools:
+    category: core
+    type: python-cli
+    path: ~/sbx-work/jira-tools
+    repo: https://github.com/prauser/jira-tools.git
+    python: ">=3.10"
+    entry_point: jira-tools
+    requires_env:
+      - ATLASSIAN_URL
+      - ATLASSIAN_USER
+      - ATLASSIAN_TOKEN
+    env_guide: "https://id.atlassian.com/manage-profile/security/api-tokens"
+    post_install_test: "jira-tools --help"
+
+  slack-tools:
+    category: core
+    type: python-cli
+    path: ~/sbx-work/slack-tools
+    python: ">=3.10"
+    entry_point: slack-tools
+    requires_env:
+      - SLACK_BOT_TOKEN
+      - SLACK_USER_TOKEN
+    optional_env:
+      - SLACK_APP_TOKEN
+    env_guide: "Slack App 관리자에게 토큰 요청"
+    post_install_test: "slack-tools --help"
+
+  agentlens:
+    category: core
+    type: python-lib
+    path: ~/sbx-work/agentlens
+    python: ">=3.12"
+    entry_point: alens
+    requires_env: []
+    post_install_test: "alens --help"
+
+  # --- optional (선택) ---
+  s3-tools:
+    category: optional
+    type: python-cli
+    path: ~/sbx-work/s3-tools
+    python: ">=3.10"
+    entry_point: s3
+    requires_env:
+      - MINIO_ACCESS_KEY
+      - MINIO_SECRET_KEY
+    optional_env:
+      - AWS_REGION
+    env_guide: "MinIO 관리자에게 자격증명 요청"
+    post_install_test: "s3 --help"
+
+  # teamcity-tools:
+  #   category: optional
+  #   type: python-cli
+  #   path: ~/sbx-work/teamcity-tools
+  #   ...
+
+# ═══════════════════════════════════════
+# 인프라 (로컬 설치하지 않음)
+# ═══════════════════════════════════════
+infra:
+  impl-logs:
+    type: data-repo
+    path: ~/sbx-work/impl-logs
+
+  claude-workshop:
+    type: config-repo
+    path: ~/sbx-work/claude-workshop
+    deploy_command: bash deploy.sh
+
+  context-central:
+    type: remote-server
+    url: null                   # Phase 3에서 설정
+    local_install: false
+
+  context-master:
+    type: remote-server
+    host: null
+    local_install: false
+
+# ═══════════════════════════════════════
+# 프로젝트 레지스트리
+# ═══════════════════════════════════════
+projects:
+  sandbox:
+    path: ~/sbx-work/sandbox
+    tools: [jira-tools, slack-tools]
+    impl_logs: true
+    # hook_mode: auto            # 자동 감지 (생략 시 auto)
+
+  # client:
+  #   path: /mnt/d/repos/client  # Windows 드라이브 (WSL)
+  #   tools: [jira-tools, slack-tools, s3-tools]
+  #   impl_logs: true
+  #   platforms: [wsl]           # WSL에서만 표시
+
+# ═══════════════════════════════════════
+# 대시보드 설정
+# ═══════════════════════════════════════
+dashboard:
+  port: 8400
