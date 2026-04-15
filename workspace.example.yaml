@@ -14,7 +14,7 @@ tools:
     category: core
     type: python-cli
     path: ~/sbx-work/jira-tools
-    repo: https://github.com/prauser/jira-tools.git
+    repo: https://github.com/your-org/jira-tools.git
     python: ">=3.10"
     entry_point: jira-tools
     requires_env:
@@ -72,24 +72,22 @@ tools:
 # 인프라 (로컬 설치하지 않음)
 # ═══════════════════════════════════════
 infra:
-  impl-logs:
-    type: data-repo
-    path: ~/sbx-work/impl-logs
+  # data-repo 예시
+  # my-logs:
+  #   type: data-repo
+  #   path: ~/work/my-logs
 
-  claude-workshop:
-    type: config-repo
-    path: ~/sbx-work/claude-workshop
-    deploy_command: bash deploy.sh
+  # config-repo 예시
+  # my-config:
+  #   type: config-repo
+  #   path: ~/work/my-config
+  #   deploy_command: bash deploy.sh
 
-  context-central:
-    type: remote-server
-    url: null                   # Phase 3에서 설정
-    local_install: false
-
-  context-master:
-    type: remote-server
-    host: null
-    local_install: false
+  # remote-server 예시
+  # my-server:
+  #   type: remote-server
+  #   url: https://example.com
+  #   local_install: false
 
 # ═══════════════════════════════════════
 # 프로젝트 레지스트리
