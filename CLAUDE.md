@@ -9,21 +9,6 @@ OVERDARE 개발팀 AI 도구 워크스페이스 매니저.
 - `dashboard.sh`로 웹 대시보드 (도구/프로젝트/환경변수 관리)
 - 프로젝트별 Claude Code hooks를 중앙에서 관리
 
-## 구조
-
-```
-scripts/
-  workspace_config.py   workspace.yaml CRUD + 플랫폼 감지
-  install_tools.py      도구 설치/제거/업데이트
-  check_env.py          환경변수 검증
-  setup_project.py      프로젝트 등록 + hooks 배포
-  migrate_windows.py    Windows > WSL 마이그레이션
-  hooks/                hook 스크립트 원본 (중앙 관리)
-  dashboard/
-    server.py           FastAPI 서버
-    index.html          단일 HTML 대시보드
-```
-
 ## 규칙
 
 - Bash는 진입점만 (setup.sh, dashboard.sh), 모든 로직은 Python
